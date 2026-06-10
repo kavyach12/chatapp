@@ -1,0 +1,86 @@
+<!--
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="join-body">
+
+<div class="card">
+
+    <div class="logo">
+        💬
+    </div>
+
+    <h1>Welcome to</h1>
+    <h2>Chat App</h2>
+
+    <input
+            type="text"
+            id="username"
+            placeholder="Enter your name"
+    />
+
+    <button onclick="joinChat()">Join Chat</button>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>-->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Join Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body style="
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+">
+
+<div style="
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.1);
+    text-align:center;
+  ">
+    <h2 style="margin-bottom:15px;">Join Chat</h2>
+
+    <input
+            id="username"
+            placeholder="Enter username"
+            style="padding:10px;border-radius:10px;border:1px solid #ccc;width:200px;"
+    />
+
+    <br><br>
+
+    <button
+            onclick="joinChat()"
+            style="padding:10px 20px;border:none;border-radius:10px;background:#f472b6;color:white;cursor:pointer;"
+    >
+        Join
+    </button>
+</div>
+
+<script>
+    function joinChat() {
+      const username = document.getElementById("username").value;
+
+      if (!username.trim()) return;
+
+      sessionStorage.setItem("username", username);
+      window.location.href = "chat.html";
+    }
+</script>
+
+</body>
+</html>

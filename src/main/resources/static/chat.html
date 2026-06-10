@@ -1,0 +1,127 @@
+<!--
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat Room</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="chat-body">
+
+&lt;!&ndash; Header &ndash;&gt;
+<div class="header">
+    <div class="left-section">
+        <button onclick="toggleUsers()" class="users-btn">Users</button>
+        <h2>Chat Room</h2>
+    </div>
+    <span id="usernameDisplay"></span>
+</div>
+<div id="usersList" class="users-list" style="display: none;"></div>
+
+&lt;!&ndash; Messages &ndash;&gt;
+<div id="chatBox" class="chat-box"></div>
+
+&lt;!&ndash; Input &ndash;&gt;
+<div class="input-area">
+    <input type="text" id="messageInput" placeholder="Type message..." />
+    <button onclick="sendMessage()">Send</button>
+</div>
+&lt;!&ndash;<div class="input-area">&ndash;&gt;
+&lt;!&ndash;    <input type="text" id="messageInput" placeholder="Type message..." />&ndash;&gt;
+&lt;!&ndash;    <button onclick="sendMessage()">Send</button>&ndash;&gt;
+&lt;!&ndash;</div>&ndash;&gt;
+
+&lt;!&ndash; Scripts &ndash;&gt;
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/stompjs/lib/stomp.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Chat Room</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- Header -->
+<div class="header">
+    <div class="left-section">
+        <button onclick="toggleUsers()" class="icon-btn" aria-label="Toggle users">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+        </button>
+        <button onclick="goToGroupChat()" class="icon-btn">🏠</button>
+        <h1 class="title" id="chatTitle">Chat Room</h1>
+    </div>
+    <span class="username" id="usernameDisplay">John</span>
+</div>
+
+<!-- Users Panel -->
+<div id="usersList" class="users-panel">
+    <h3 class="users-title">Online Users</h3>
+    <div class="users-list">
+        <div class="user-item">
+            <div class="avatar-wrapper">
+                <div class="avatar">A</div>
+                <div class="status-dot online"></div>
+            </div>
+            <span class="user-name">Alice</span>
+        </div>
+        <div class="user-item">
+            <div class="avatar-wrapper">
+                <div class="avatar">B</div>
+                <div class="status-dot online"></div>
+            </div>
+            <span class="user-name">Bob</span>
+        </div>
+        <div class="user-item">
+            <div class="avatar-wrapper">
+                <div class="avatar">C</div>
+                <div class="status-dot"></div>
+            </div>
+            <span class="user-name">Charlie</span>
+        </div>
+        <div class="user-item">
+            <div class="avatar-wrapper">
+                <div class="avatar">D</div>
+                <div class="status-dot online"></div>
+            </div>
+            <span class="user-name">Diana</span>
+        </div>
+    </div>
+</div>
+
+<!-- Chat Area -->
+<div id="chatBox" class="chat-box"></div>
+
+<!-- Input Area -->
+<div class="input-area">
+    <input
+            type="text"
+            id="messageInput"
+            placeholder="Type a message..."
+            onkeypress="handleKeyPress(event)"
+    />
+    <button onclick="sendMessage()" class="send-btn" aria-label="Send message">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+    </button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/stompjs/lib/stomp.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
